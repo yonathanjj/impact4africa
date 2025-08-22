@@ -1,0 +1,253 @@
+<!-- navbar.html (v2 with animated button) -->
+
+<!-- ======================= -->
+<!--    1. HTML STRUCTURE    -->
+<!-- ======================= -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/img/logo.png" alt="IFA Logo">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="investements.html">Our Investments</a></li>
+      <li><a href="impact.html">Our Impact (ESG)</a></li>
+      <li><a href="media.html">Investors & Media</a></li>
+      <!-- NEW: Mobile-only button added inside the list for the dropdown menu -->
+      <li class="nav-item-mobile-button">
+        <a href="contact.html" class="nav-button nav-button-mobile">
+          <span class="btn-text">Connect Us</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- UPDATED: This button is now for desktop only -->
+    <a href="contact.html" class="nav-button nav-button-desktop">
+      <span class="btn-text">Connect Us</span>
+    </a>
+
+    <div class="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ======================= -->
+<!--       2. CSS STYLES     -->
+<!-- ======================= -->
+<style>
+  /* Font Imports */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=K2D:wght@400;500&display=swap');
+
+  /* Variables */
+  :root {
+      --navbar-bg-color: rgba(241, 236, 226, 0.6);
+      --navbar-text-color: #333;
+      --navbar-primary-color: #d4af37;
+      --navbar-button-bg-color: #E2B726;
+      --navbar-button-fill-color: #c7a321; /* A slightly darker gold for the fill */
+      --font-bold: 'Inter', sans-serif;
+      --font-normal: 'K2D', sans-serif;
+  }
+
+  .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 0;
+      background-color: var(--navbar-bg-color);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+
+  .nav-logo img {
+      height: 60px;
+      display: block;
+  }
+
+  .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+  }
+
+  .nav-links a:not(.nav-button) {
+      text-decoration: none;
+      color: var(--navbar-text-color);
+      font-family: var(--font-bold);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+  }
+
+  .nav-links a:not(.nav-button):hover {
+      color: var(--navbar-primary-color);
+  }
+
+  /* NEW: Common styles for the connect button */
+  .nav-button {
+      position: relative; /* Crucial for the pseudo-element */
+      display: inline-block;
+      background-color: var(--navbar-button-bg-color);
+      color: #333;
+      font-family: var(--font-bold);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 30px;
+      z-index: 1;
+      overflow: hidden; /* Hides the pseudo-element when it's outside the button */
+      transition: color 0.4s ease-in-out;
+  }
+
+  /* NEW: The text span is layered above the fill effect */
+  .nav-button .btn-text {
+      position: relative;
+      z-index: 2;
+  }
+
+  /* NEW: The fill animation pseudo-element */
+  .nav-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0; /* Starts with 0 width */
+      height: 100%;
+      background-color: var(--navbar-button-fill-color);
+      z-index: -1;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* NEW: Hover state triggers the animation */
+  .nav-button:hover {
+      color: #fff; /* Change text color to white on hover */
+  }
+
+  .nav-button:hover::before {
+      width: 100%; /* Fill the button on hover */
+  }
+
+  /* NEW: Hide the mobile button on desktop */
+  .nav-item-mobile-button {
+      display: none;
+  }
+
+  .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+  }
+
+  .hamburger .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: var(--navbar-text-color);
+      border-radius: 3px;
+      transition: all 0.3s ease-in-out;
+  }
+
+  /* Responsive Media Query */
+  @media (max-width: 992px) {
+     .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgba(241, 236, 226, 0.6); /* Transparent */
+    backdrop-filter: blur(10px);  /* Blur */
+    -webkit-backdrop-filter: blur(10px); /* Safari */
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0 2.5rem 0;
+    gap: 1.5rem;
+    display: none;
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+
+      /* NEW: Show the mobile button item in the dropdown */
+      .nav-item-mobile-button {
+        display: list-item;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem; /* Add some space above it */
+      }
+
+      .nav-button-mobile {
+        width: 80%; /* Make it wide but not full width */
+      }
+
+      /* UPDATED: Hide the desktop button on mobile */
+      .nav-button-desktop {
+          display: none;
+      }
+
+      .hamburger {
+          display: flex;
+      }
+
+      .hamburger.active .bar:nth-child(2) {
+          opacity: 0;
+      }
+      .hamburger.active .bar:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+      }
+      .hamburger.active .bar:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+      }
+  }
+</style>
+
+
+<!-- ======================= -->
+<!-- 3. JAVASCRIPT & GSAP    -->
+<!-- ======================= -->
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+
+<script>
+  // NO CHANGE NEEDED HERE! SCRIPT IS ROBUST.
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (hamburger && navLinks) {
+      const tl = gsap.timeline({ paused: true, reversed: true });
+
+      tl.to(navLinks, {
+          height: 'auto',
+          opacity: 1,
+          display: 'flex',
+          duration: 0.4,
+          ease: 'power2.inOut',
+      });
+
+      hamburger.addEventListener('click', () => {
+          hamburger.classList.toggle('active');
+          tl.reversed() ? tl.play() : tl.reverse();
+      });
+  }
+</script>

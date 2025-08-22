@@ -1,0 +1,151 @@
+/* assets/css/media.css (v2 - Updated with off-white panel) */
+
+/* --- GLOBAL SETTINGS & FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=K2D:wght@400&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg-color: #F1ECE2;
+    --text-color: #333;
+    --primary-yellow: #E2B726;
+    --font-bold: 'Inter', sans-serif;
+    --font-normal: 'K2D', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-normal);
+    overflow-x: hidden;
+}
+
+/* --- PORTAL SECTION --- */
+.portal-section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem;
+}
+
+.portal-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1000px;
+    width: 100%;
+
+    /* === COLOR CHANGE HERE === */
+    /* Changed from pure #fff to a softer, more elegant off-white */
+    background-color: #FAF8F5;
+
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.portal-image-wrapper {
+    height: 100%;
+}
+.portal-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.portal-form-wrapper {
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.portal-form-wrapper h2 {
+    font-family: var(--font-bold);
+    font-size: 2.5rem;
+    color: var(--text-color);
+}
+
+.portal-form-wrapper p {
+    color: #555;
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-bold);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 0 3px rgba(226, 183, 38, 0.3);
+}
+
+.portal-submit-btn {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    background-color: var(--text-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-bold);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.portal-submit-btn:hover {
+    background-color: #000;
+}
+
+.forgot-password-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #555;
+    text-decoration: none;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 992px) {
+    .portal-panel {
+        grid-template-columns: 1fr;
+    }
+    .portal-image-wrapper {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .portal-section {
+        padding: 6rem 1.5rem;
+    }
+    .portal-form-wrapper {
+        padding: 2.5rem 2rem;
+    }
+    .portal-form-wrapper h2 {
+        font-size: 2rem;
+    }
+}

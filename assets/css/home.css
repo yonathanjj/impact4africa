@@ -436,6 +436,7 @@
 
 /* ================================================= */
 /*       4. PORTFOLIO SNAPSHOT SECTION (REVISED)     */
+/*       (Rewritten for WFP-style card layout)       */
 /* ================================================= */
 
 .pf-snapshot-section {
@@ -448,14 +449,16 @@
     gap: 2rem;
 }
 
+/* The main card link element */
 .pf-snapshot-card {
-    position: relative;
-    display: block;
-    height: 480px;
+    display: flex; /* Use flexbox to stack image and content */
+    flex-direction: column;
+
     border-radius: 16px;
     overflow: hidden;
-    color: white;
     text-decoration: none;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
                 box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -465,74 +468,30 @@
     box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
-.pf-snapshot-card-bg {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%; object-fit: cover; z-index: 1;
-    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+/* The image part of the card */
+.pf-snapshot-card-image {
+    width: 100%;
+    height: 280px; /* A fixed height for consistency */
+    object-fit: cover;
 }
 
-.pf-snapshot-card:hover .pf-snapshot-card-bg {
-    transform: scale(1.05);
-}
-
-.pf-snapshot-card-overlay {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%; z-index: 2;
-    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%);
-    transition: background 0.4s ease;
-}
-
-.pf-snapshot-card:hover .pf-snapshot-card-overlay {
-    background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.9) 100%);
-}
-
+/* The yellow content block */
 .pf-snapshot-card-content {
-    position: relative; z-index: 3; height: 100%; padding: 2rem;
-    display: flex; flex-direction: column;
-    /* --- THE KEY LAYOUT FIX --- */
-    /* This pushes the title to the top and the hover content to the bottom */
-    justify-content: space-between;
+    background-color: #E2B726; /* The requested yellow accent color */
+    padding: 2rem;
+    flex-grow: 1; /* Ensures all yellow boxes are the same height */
+    display: flex;
+    align-items: center; /* Vertically center the text */
+    justify-content: center; /* Horizontally center the text */
+    text-align: center;
 }
 
 .pf-snapshot-card-content h3 {
     font-family: 'Inter', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.pf-snapshot-card-hover-content {
-    opacity: 0;
-    transform: translateY(15px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    transition-delay: 0.1s;
-}
-
-.pf-snapshot-card:hover .pf-snapshot-card-hover-content {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.pf-snapshot-card-hover-content p {
-    font-family: 'K2D', sans-serif;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-}
-
-.pf-snapshot-card-button {
-    display: inline-block;
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    border: 2px solid #E2B726;
-    padding: 0.6rem 1.5rem;
-    border-radius: 50px;
-    background-color: transparent;
-    transition: all 0.3s ease;
-}
-
-.pf-snapshot-card:hover .pf-snapshot-card-button {
-    background-color: #E2B726;
+    font-size: 1.5rem;
+    font-weight: 800;
     color: #333;
+    text-transform: uppercase;
 }
 
 /* --- RESPONSIVENESS --- */
@@ -542,8 +501,8 @@
 
 @media (max-width: 768px) {
     .pf-snapshot-grid { grid-template-columns: 1fr; }
+    .pf-snapshot-section { padding: 5rem 0; }
 }
-
 
 
 

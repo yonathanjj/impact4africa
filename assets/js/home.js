@@ -171,6 +171,7 @@ if (introSection) {
 
     // ===================================
     // 4. PORTFOLIO SNAPSHOT ANIMATION
+    // (Slightly adjusted for new design)
     // ===================================
     const snapshotSection = document.querySelector('.pf-snapshot-section');
 
@@ -179,6 +180,8 @@ if (introSection) {
         gsap.from(snapshotSection.querySelector('.section-header h2'), {
             y: 30,
             opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
             scrollTrigger: {
                 trigger: snapshotSection,
                 start: 'top 85%'
@@ -189,17 +192,15 @@ if (introSection) {
         gsap.from('.pf-snapshot-card', {
             y: 50,
             opacity: 0,
-            scale: 0.95,
             duration: 0.8,
             ease: 'power3.out',
-            stagger: 0.2,
+            stagger: 0.2, // Animate them in one by one
             scrollTrigger: {
                 trigger: '.pf-snapshot-grid',
                 start: 'top 80%'
             }
         });
     }
-
 
 
 

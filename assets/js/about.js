@@ -72,65 +72,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // REPLACE your entire Team Section block in about.js with this
 
-        // --- 3. TEAM SECTION (DEFINITIVE REDESIGN) ---
-        const teamSection = document.querySelector('.team-section');
-        if (teamSection) {
+      // --- 3. TEAM SECTION (DEFINITIVE REDESIGN) ---
+      const teamSection = document.querySelector('.team-section');
+      if (teamSection) {
 
-            // Animate the main header
-            gsap.from('.team-intro-header > *', {
-                opacity: 0, y: 30, stagger: 0.2,
-                scrollTrigger: { trigger: '.team-intro-header', start: 'top 85%' }
-            });
+          // --- Leadership Section Animation (Restored) ---
+          gsap.utils.toArray('.leader-block').forEach(block => {
+              const image = block.querySelector('.leader-image');
+              const details = block.querySelector('.leader-details');
+              const isReversed = block.querySelector('.leader-grid').classList.contains('reverse');
 
-            // Animate each leader block as it scrolls into view
-            gsap.utils.toArray('.leader-block').forEach(block => {
-                const image = block.querySelector('.leader-image');
-                const details = block.querySelector('.leader-details');
-                const isReversed = block.querySelector('.leader-grid').classList.contains('reverse');
+              gsap.from(image, {
+                  x: isReversed ? 100 : -100,
+                  opacity: 0,
+                  duration: 1,
+                  ease: 'power3.out',
+                  scrollTrigger: { trigger: block, start: 'top 70%' }
+              });
+              gsap.from(details.children, {
+                  x: isReversed ? -100 : 100,
+                  opacity: 0,
+                  duration: 1,
+                  ease: 'power3.out',
+                  stagger: 0.1,
+                  scrollTrigger: { trigger: block, start: 'top 70%' }
+              });
+          });
 
-                gsap.from(image, {
-                    x: isReversed ? 100 : -100, // Slide from opposite sides
-                    opacity: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: { trigger: block, start: 'top 70%' }
-                });
-                gsap.from(details.children, {
-                    x: isReversed ? -100 : 100,
-                    opacity: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    stagger: 0.1,
-                    scrollTrigger: { trigger: block, start: 'top 70%' }
-                });
-            });
+          // --- Core Teams Animation (Redesigned) ---
+          gsap.utils.toArray('.core-team-group').forEach(group => {
+              gsap.from(group.querySelectorAll('.team-member-card'), {
+                  opacity: 0,
+                  y: 50,
+                  duration: 0.8,
+                  stagger: 0.1,
+                  ease: 'power3.out',
+                  scrollTrigger: {
+                      trigger: group,
+                      start: 'top 80%'
+                  }
+              });
+          });
 
-            // Tabs Logic
-            const tabsNav = document.querySelector('.tabs-nav');
-            if (tabsNav) {
-                const tabPanels = document.querySelectorAll('.tab-panel');
-                tabsNav.addEventListener('click', (e) => {
-                    if (e.target.matches('.tab-btn')) {
-                        tabsNav.querySelector('.active').classList.remove('active');
-                        e.target.classList.add('active');
-                        const targetId = e.target.dataset.tab;
-                        tabPanels.forEach(panel => { panel.classList.remove('active'); if (panel.id === targetId) { panel.classList.add('active'); } });
-                    }
-                });
-            }
-
-            // Draggable Carousel Logic for Desktop
-            document.querySelectorAll('.team-carousel-wrapper').forEach(wrapper => {
-                let isDown = false, startX, scrollLeft;
-                wrapper.addEventListener('mousedown', (e) => { isDown = true; wrapper.classList.add('grabbing'); startX = e.pageX - wrapper.offsetLeft; scrollLeft = wrapper.scrollLeft; });
-                wrapper.addEventListener('mouseleave', () => { isDown = false; wrapper.classList.remove('grabbing'); });
-                wrapper.addEventListener('mouseup', () => { isDown = false; wrapper.classList.remove('grabbing'); });
-                wrapper.addEventListener('mousemove', (e) => {
-                    if (!isDown) return;
-                    e.preventDefault();
-                    const x = e.pageX - wrapper.offsetLeft;
-                    const walk = (x - startX) * 2; // Scroll faster
-                    wrapper.scrollLeft = scrollLeft - walk;
-                });
-            });
-        }
+          // --- Experts Section Animation (Updated) ---
+          const expertsSection = document.querySelector('.experts-section');
+          if(expertsSection) {
+              const tlExperts = gsap.timeline({
+                  scrollTrigger: {
+                      trigger: expertsSection,
+                      start: 'top 75%'
+                  }
+              });
+              tlExperts.from('.experts-text h2', { opacity: 0, x: -50, duration: 1, ease: 'power3.out' })
+                       .from('.expert-placeholder', {
+                           opacity: 0,
+                           scale: 0.5,
+                           stagger: 0.04, /* Faster stagger for more items */
+                           ease: 'back.out(1.7)'
+                       }, '-=0.5');
+          }
+      }

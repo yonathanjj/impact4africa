@@ -63,33 +63,36 @@
 
 
 
-     // ===================================================
-        // 2. NEW: INTRO SECTION SCROLL-REVEAL ANIMATION
-        // ===================================================
-        const introSection = document.querySelector('.intro-section');
+// ===================================================
+// 2. INTRO SECTION SCROLL-REVEAL ANIMATION
+// (Rewritten for the new 3-part structure)
+// ===================================================
+const introSection = document.querySelector('.intro-section');
 
-        if (introSection) {
-            gsap.to(['.intro-heading h2', '.intro-text p'], {
-                y: 0,
-                opacity: 1,
-                duration: 1,
-                ease: 'power3.out',
-                stagger: 0.2, // Animate one after the other
-                scrollTrigger: {
-                    trigger: introSection,
-                    start: 'top 80%', // Start animation when top of section is 80% down the viewport
-                    toggleActions: 'play none none none', // Play once on enter
-                    // markers: true // Uncomment to debug trigger position
-                }
-            });
+if (introSection) {
+    // Create a timeline that triggers when the section comes into view
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: introSection,
+            start: 'top 75%', // Start animation a bit earlier
+            toggleActions: 'play none none reverse', // Play on enter, reverse on leave
         }
+    });
+
+    // Animate each heading and its corresponding paragraph together
+    tl.to('.intro-heading h2, .intro-text p', {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        // This staggers the animation for each pair of h2/p
+        stagger: 0.3
+    });
+}
 
 
 
 
-// REPLACE the entire "WHAT WE DO" SLIDER LOGIC block in home.js with this
-
-// REPLACE the entire "What We Do" SLIDER LOGIC block in home.js with this
 
     // ===============================================
     // 3. "WHAT WE DO" SLIDER LOGIC (BUTTON-ONLY NAVIGATION)
@@ -208,36 +211,51 @@
 
 // Add this new code to the END of your home.js file
 
-    // ===================================
-    // 5. TRUST SECTION ANIMATION
-    // ===================================
-    const trustSection = document.querySelector('.trust-section');
+ // ===================================
+ // 5. TRUST SECTION ANIMATION
+ // (Rewritten for the new graphic layout)
+ // ===================================
+ const trustSection = document.querySelector('.trust-section');
 
-    if (trustSection) {
-        // Animate the main header and paragraph first
-        gsap.from('.trust-header > *', {
-            y: 30,
-            opacity: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            stagger: 0.2,
-            scrollTrigger: {
-                trigger: '.trust-header',
-                start: 'top 85%'
-            }
-        });
+ if (trustSection) {
+     // Create a GSAP Timeline for a controlled, sequential animation
+     const tl = gsap.timeline({
+         scrollTrigger: {
+             trigger: trustSection,
+             start: 'top 70%', // Start the animation when the top of the section is 70% down the viewport
+             toggleActions: 'play none none reverse', // Play on enter, reverse on scroll up
+         }
+     });
 
-        // Animate the partner and recognition blocks sequentially
-        gsap.to('.partners-block, .recognition-block', {
-            y: 0,
-            opacity: 1,
-            duration: 1,
-            ease: 'power3.out',
-            stagger: 0.3, // The delay between each block animating in
-            scrollTrigger: {
-                trigger: '.trust-grid',
-                start: 'top 80%'
-            }
-        });
-    }
+     // Animate the main heading first
+     tl.from('.trust-heading h2', {
+         opacity: 0,
+         x: -50,
+         duration: 0.8,
+         ease: 'power3.out'
+     });
 
+     // Animate the yellow divider bar scaling vertically
+     tl.from('.trust-divider', {
+         scaleY: 0,
+         transformOrigin: 'center center',
+         duration: 0.6,
+         ease: 'power2.inOut'
+     }, "-=0.4"); // Overlap with the previous animation slightly
+
+     // Fade in the vertical labels after the bar is there
+     tl.from('.divider-label', {
+         opacity: 0,
+         duration: 0.5,
+         stagger: 0.2
+     });
+
+     // Animate the logo placeholders popping in, one by one
+     tl.from('.logo-placeholder', {
+         opacity: 0,
+         scale: 0.5,
+         duration: 0.5,
+         ease: 'back.out(1.7)',
+         stagger: 0.1 // The magic for one-by-one animation
+     }, "-=0.5"); // Overlap for a fluid motion
+ }

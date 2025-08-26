@@ -6,23 +6,20 @@
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-grid">
-      <div class="footer-column contact-info">
-        <h4>Contact IFA</h4>
-        <a href="mailto:info@impact4africa.com">info@impact4africa.com</a>
-        <a href="mailto:investors@impact4africa.com">investors@impact4africa.com</a>
-        <!-- IMPORTANT: Replace this with the actual path to your logo -->
-        <img src="assets/img/logo.png" alt="IFA Logo" class="footer-logo">
-      </div>
+
       <div class="footer-column">
-        <h4>IFA Rwanda</h4>
-        <p>KG 9 Ave<br>Kigali, Rwanda</p>
+        <h4>Who We Are</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Strategic Plan</a></li>
+          <li><a href="#">Governance and Leadership</a></li>
+          <li><a href="#">History</a></li>
+          <li><a href="#">Funding and Donors</a></li>
+        </ul>
       </div>
+
       <div class="footer-column">
-        <h4>IFA Namibia</h4>
-        <p>123 Independence Avenue<br>Windhoek, Namibia</p>
-      </div>
-      <div class="footer-column">
-        <h4>What We Do</h4>
+        <h4>Our Work</h4>
         <ul>
           <li><a href="#">Horticulture & Farming</a></li>
           <li><a href="#">Agro-Processing</a></li>
@@ -30,6 +27,7 @@
           <li><a href="#">Distribution</a></li>
         </ul>
       </div>
+
       <div class="footer-column">
         <h4>Our Investments</h4>
         <ul>
@@ -39,20 +37,45 @@
           <li><a href="#">Investment Strategy</a></li>
         </ul>
       </div>
+
       <div class="footer-column">
-        <h4>Company</h4>
+        <h4>Media & Resources</h4>
         <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">News Releases</a></li>
+          <li><a href="#">Publications</a></li>
+          <li><a href="#">Stories</a></li>
+          <li><a href="#">Videos</a></li>
         </ul>
       </div>
+
+      <div class="footer-column">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Support Us</a></li>
+          <li><a href="#">Partner With Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Work With Us</h4>
+        <ul>
+          <li><a href="#">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Do Business with IFA</a></li>
+        </ul>
+      </div>
+
     </div>
 
     <div class="footer-bottom">
-      <p class="copyright">&copy; 2025 Impact for Africa S.p.A. All Rights Reserved.</p>
+      <!-- IMPORTANT: Replace this with the actual path to your logo -->
+      <a href="/" class="footer-logo-link">
+        <img src="assets/img/logo.png" alt="IFA Logo" class="footer-logo">
+      </a>
       <div class="footer-legal">
+        <p class="copyright">&copy; 2025 Impact for Africa S.p.A. All Rights Reserved.</p>
+        <a href="#">Terms & Conditions</a>
         <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Condition</a>
       </div>
       <div class="footer-socials">
         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -68,68 +91,74 @@
 <!-- ======================= -->
 <style>
   /* Font Imports (Included for true self-containment) */
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=K2D:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=K2D:wght@400;500&display=swap');
 
   /* Variables */
   :root {
-      --footer-primary-color: #d4af37;
+      --footer-yellow: #FFD100;
       --font-bold: 'Inter', sans-serif;
       --font-normal: 'K2D', sans-serif;
+      --footer-text-dark: #1a1a1a;
+      --footer-text-light: #4a4a4a;
   }
 
   .site-footer {
-      padding: 4rem 0 2rem 0;
-      /* No background-color, it will inherit from the body */
+      padding: 6rem 0 2rem 0;
+      /* --- THE GRADIENT IS BACK --- */
+      background: linear-gradient(to top,
+        rgba(255, 209, 0, 0.9) 0%,   /* Start with a strong yellow at the bottom */
+        rgba(255, 209, 0, 0.7) 30%,
+        rgba(255, 209, 0, 0) 100%    /* Fade to fully transparent at the top */
+      );
   }
 
   .footer-container {
-      max-width: 1300px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0 2rem;
   }
 
   .footer-grid {
       display: grid;
+      /* --- THIS IS THE KEY FIX --- */
+      /* Creates as many columns as can fit with a min-width of 200px. */
+      /* This automatically fills the space and prevents large gaps. */
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-      margin-bottom: 3rem;
+      gap: 2rem 3rem; /* vertical gap | horizontal gap */
+      margin-bottom: 4rem;
   }
 
   .footer-column h4 {
       font-family: var(--font-bold);
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: #000;
-  }
-
-  .footer-column p, .footer-column a, .footer-column li {
-      font-family: var(--font-normal);
-      font-size: 0.95rem;
-      color: #555;
-      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: var(--footer-text-dark);
   }
 
   .footer-column ul {
       list-style: none;
       padding: 0;
+      margin: 0;
   }
 
-  .footer-column ul li {
-      margin-bottom: 0.5rem;
+  .footer-column li {
+      /* --- REDUCED SPACING --- */
+      margin-bottom: 0.6rem;
+  }
+
+  .footer-column a {
+      font-family: var(--font-normal);
+      font-size: 0.95rem;
+      color: var(--footer-text-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
   }
 
   .footer-column a:hover {
       text-decoration: underline;
-  }
-
-  .contact-info a {
-      display: block;
-      margin-bottom: 0.5rem;
-  }
-
-  .footer-logo {
-      height: 60px;
-      margin-top: 1.5rem;
+      color: var(--footer-text-dark);
   }
 
   .footer-bottom {
@@ -139,44 +168,56 @@
       padding-top: 2rem;
       border-top: 1px solid rgba(0, 0, 0, 0.1);
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.5rem;
+  }
+
+  .footer-logo {
+      height: 40px;
+      opacity: 0.8;
+  }
+
+  .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      /* Move to the end on desktop */
+      margin-left: auto;
   }
 
   .copyright {
       font-size: 0.9rem;
-      color: #555;
+      color: var(--footer-text-light);
   }
 
   .footer-legal a {
       font-family: var(--font-bold);
-      color: #000;
+      font-size: 0.9rem;
+      color: var(--footer-text-dark);
       text-decoration: none;
-      margin-left: 1.5rem;
   }
 
-  .footer-socials a {
-      color: #000;
-      font-size: 1.5rem;
-      margin-left: 1rem;
-      transition: color 0.3s ease;
+  .footer-legal a:hover {
+      text-decoration: underline;
   }
 
-  .footer-socials a:hover {
-      color: var(--footer-primary-color);
+  .footer-socials {
+    display: none; /* Hide socials if not needed, or style as required */
   }
 
   /* Responsive */
   @media (max-width: 768px) {
+      .footer-grid {
+          grid-template-columns: repeat(2, 1fr); /* Two columns on tablet */
+      }
       .footer-bottom {
           flex-direction: column;
           text-align: center;
-          gap: 1.5rem;
       }
       .footer-legal {
-          order: -1; /* Move legal links above copyright on mobile */
-      }
-      .footer-legal a {
-          margin: 0 0.75rem;
+          order: -1; /* Move legal links up */
+          margin-left: 0;
+          justify-content: center;
       }
   }
 </style>

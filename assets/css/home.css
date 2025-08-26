@@ -152,7 +152,7 @@
 
 /* ================================================= */
 /*             2. INTRO SECTION ("PURPOSE")          */
-/*         (Rewritten for Alignment & Animation)     */
+/*         (Corrected with right-alignment)          */
 /* ================================================= */
 
 .intro-section {
@@ -160,7 +160,6 @@
     overflow: hidden; /* Prevents content from appearing before animation */
 }
 
-/* Reusable container for alignment */
 .container {
     max-width: 1300px;
     margin: 0 auto;
@@ -169,27 +168,39 @@
 
 .intro-grid {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: 1.2fr 1.5fr;
     gap: 5rem;
-    /* --- ALIGNMENT FIX --- */
-    /* 'start' aligns the items to the top of the grid row */
     align-items: start;
 }
 
-/* --- ANIMATION PREPARATION --- */
-/* We set the initial "hidden" state here for a smooth GSAP reveal */
-.intro-heading h2,
-.intro-text p {
-    opacity: 0;
-    transform: translateY(30px);
+/* --- Left Column: Bold Headings --- */
+.intro-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Space between the bold words */
+    /* --- ALIGNMENT FIX --- */
+    align-items: flex-end; /* Aligns the h2 blocks to the right */
+    text-align: right;     /* Aligns the text inside the h2 to the right */
 }
 
 .intro-heading h2 {
     font-family: 'Inter', sans-serif;
-    font-weight: 800;
-    font-size: 2.8rem;
-    color: #333;
-    line-height: 1.3;
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: #1a1a1a;
+    line-height: 1.1;
+    text-transform: uppercase;
+    /* Animation initial state */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* --- Right Column: Descriptive Text --- */
+.intro-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
 }
 
 .intro-text p {
@@ -197,8 +208,16 @@
     font-size: 1.15rem;
     line-height: 1.8;
     color: #555;
+    max-width: 500px;
+    /* Animation initial state */
+    opacity: 0;
+    transform: translateY(30px);
 }
 
+.intro-text p strong {
+    color: #1a1a1a;
+    font-weight: 600;
+}
 
 /* --- INTRO SECTION RESPONSIVENESS --- */
 @media (max-width: 992px) {
@@ -218,26 +237,25 @@
 
     .intro-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-        /* On mobile, center alignment often looks better when stacked */
-        align-items: center;
+        gap: 2rem;
     }
 
     .intro-heading {
-        text-align: center; /* Center the heading text on mobile */
+        /* On mobile, we override the right-alignment for a centered look */
+        align-items: center;
+        text-align: center;
+        gap: 0.5rem;
     }
 
-    .intro-heading h2 {
-        font-size: 2.2rem;
-        margin-bottom: 1rem;
+    .intro-text {
+        text-align: center;
+        gap: 1.5rem;
     }
 
     .intro-text p {
-        font-size: 1rem;
-        text-align: center; /* Center the paragraph text on mobile */
+        margin: 0 auto;
     }
 }
-
 
 
 
@@ -250,9 +268,14 @@
 
 /* --- 3. "WHAT WE DO" SLIDER (REFINED MOBILE DESIGN) --- */
 
+/* ================================================= */
+/*             3. "WHAT WE DO" SLIDER                */
+/*         (Rewritten for a unified card design)     */
+/* ================================================= */
+
 .what-we-do-section {
     padding: 7rem 0;
-    overflow-x: clip;
+    overflow-x: clip; /* Prevents horizontal scrollbars */
 }
 
 .section-header {
@@ -267,25 +290,34 @@
 
 .slider-viewport {
     width: 100%;
-    overflow: hidden;
+    /* overflow: hidden; is not needed here, overflow-x: clip on parent handles it */
 }
 
 .slider-track {
     display: flex;
+    /* This calculation aligns the first slide with the start of the .container */
     padding-left: calc((100% - 1300px) / 2 + 2rem);
-    padding-right: 2rem;
+    padding-right: 2rem; /* Give some space at the end */
     gap: 5rem;
 }
 
+/* --- THE NEW UNIFIED CARD DESIGN --- */
 .slider-group {
     display: flex;
-    gap: 0.7rem;
+    flex-shrink: 0; /* Prevents the group from shrinking */
+
+    /* The group now acts as the card */
+    gap: 0; /* REMOVED THE GAP */
+    border-radius: 16px;
+    overflow: hidden; /* This makes the corner rounding work */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.07);
 }
 
+/* Generic styles for items inside the group */
 .slider-item {
-    flex-shrink: 0;
-    border-radius: 16px;
-    overflow: hidden;
+    /* Reset individual item styles */
+    border-radius: 0;
+    overflow: visible;
 }
 
 .text-card {
@@ -294,7 +326,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+    box-shadow: none; /* Shadow is now on the parent .slider-group */
 }
 
 .text-card h3 {
@@ -324,6 +356,7 @@
     opacity: 1;
 }
 
+/* Color classes remain the same */
 .color-yellow { background-color: #E2B726; color: #333; }
 .color-red    { background-color: #C04A49; color: #fff; }
 .color-blue   { background-color: #3182CE; color: #fff; }
@@ -332,7 +365,7 @@
 .image-card {
     width: 450px;
     height: 380px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+    box-shadow: none; /* Shadow is now on the parent .slider-group */
 }
 .image-card img {
     width: 100%;
@@ -340,6 +373,7 @@
     object-fit: cover;
 }
 
+/* --- Controls remain the same --- */
 .slider-controls-bottom {
     display: flex;
     gap: 0.5rem;
@@ -355,7 +389,7 @@
 .slider-btn:hover { background-color: #e9e2d8; border-color: #333; }
 .slider-btn:disabled { opacity: 0.4; cursor: not-allowed; border-color: #ccc; background-color: transparent; }
 
-/* --- SLIDER RESPONSIVENESS (WITH NEW MOBILE DESIGN) --- */
+/* --- SLIDER RESPONSIVENESS --- */
 @media (max-width: 1400px) {
     .slider-track {
         padding-left: 2rem;
@@ -369,40 +403,22 @@
         gap: 1.5rem;
     }
 
-    /* === ELEGANT MOBILE CARD REDESIGN === */
+    /* The existing mobile design already works perfectly with the "one card" philosophy */
     .slider-group {
-        /* The group itself becomes the unified card */
-        flex-direction: column; /* Stack image and text vertically */
-        gap: 0; /* Remove the gap between them */
+        flex-direction: column;
         width: 85vw;
-        flex-shrink: 0;
-        border-radius: 16px; /* Apply rounding to the whole group */
-        overflow: hidden; /* This makes the corner rounding work */
-        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        /* box-shadow was already here, which is great */
     }
 
     .image-card {
         width: 100%;
-        height: 65vw; /* A good proportional height for mobile */
-        border-radius: 0; /* Reset individual rounding */
-        box-shadow: none; /* The group has the shadow now */
+        height: 65vw;
     }
 
     .text-card {
-        /* Put the text card back in the normal document flow */
-        position: static;
         width: 100%;
-        border-radius: 0; /* Reset individual rounding */
-
-        /* Restore original solid background colors */
-        background-image: none;
-
-        /* Adjust padding for the new layout */
         padding: 2rem;
-
-        box-shadow: none; /* The group has the shadow now */
     }
-    /* === END MOBILE DESIGN === */
 
     .section-header h2 {
         text-align: center;
@@ -411,7 +427,6 @@
         justify-content: center;
     }
 }
-
 
 
 
@@ -543,110 +558,120 @@
 
 /* ================================================= */
 /*             5. TRUST SECTION                      */
+/*         (Rewritten with alignment & font size)    */
 /* ================================================= */
 
 .trust-section {
-    padding: 7rem 0;
+    padding: 8rem 0;
+    overflow: hidden; /* For animations */
 }
 
-.trust-header {
-    margin-bottom: 5rem;
-    max-width: 700px; /* Constrain the width of the intro paragraph */
-}
-
-.trust-header h2 {
-    font-family: 'Inter', sans-serif;
-    font-weight: 800;
-    font-size: 2.8rem;
-    color: #333;
-    margin-bottom: 1rem;
-}
-
-.trust-header p {
-    font-family: 'K2D', sans-serif;
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: #555;
-}
-
-/* The grid is the key to the offset layout */
 .trust-grid {
     display: grid;
-    /* A simple two-column grid */
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    /* This grid creates the core structure */
+    grid-template-columns: 2fr auto 1fr;
+    gap: 3rem;
+    align-items: center;
 }
 
-.partners-block, .recognition-block {
-    /* Animation preparation */
-    opacity: 0;
-    transform: translateY(40px);
-}
-
-.partners-block h3, .recognition-block h3 {
+/* --- Column 1: Main Heading --- */
+.trust-heading h2 {
     font-family: 'Inter', sans-serif;
     font-weight: 800;
-    font-size: 2rem;
-    color: #333;
-    margin-bottom: 2.5rem;
+    /* --- FONT SIZE INCREASED --- */
+    font-size: clamp(3rem, 7vw, 5rem); /* Increased the font size for more impact */
+    color: #1a1a1a;
+    line-height: 1.2;
+    text-transform: uppercase;
+    /* --- ALIGNMENT FIX --- */
+    text-align: right; /* Aligns the text to the right, against the divider */
 }
 
-.recognition-block {
-    /* Push this block to the far right of its column */
-    justify-self: end;
-    /* Push it down to create the staggered effect */
-    margin-top: 6rem;
-    text-align: right; /* Align the heading to the right */
-}
-
-.logo-gallery, .award-gallery {
+/* --- Column 2: Vertical Divider --- */
+.trust-divider {
+    background-color: #FFD100; /* Vibrant Yellow */
+    width: 120px;
+    height: 100%;
+    position: relative;
     display: flex;
+    flex-direction: column;
+    justify-content: space-around;
     align-items: center;
+    padding: 2rem 0;
+}
+
+.divider-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    /* This creates the vertical text effect */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+/* --- Column 3: Logo Galleries --- */
+.trust-logos {
+    display: flex;
+    flex-direction: column;
     gap: 3rem;
 }
 
-.logo-gallery img {
-    max-height: 100px;
-    width: auto;
-    object-fit: contain;
-    /* A nice touch: logos are grayscale until hovered */
-    filter: grayscale(100%) opacity(0.7);
-    transition: filter 0.3s ease;
+.logo-gallery {
+    display: grid;
+    /* Create a 2-column grid for the logos */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
 
-.logo-gallery img:hover {
-    filter: grayscale(0%) opacity(1);
+.logo-placeholder {
+    background-color: #d1d1d1;
+    aspect-ratio: 1 / 1; /* Makes it a perfect square */
+    width: 100%;
 }
-
-.award-gallery img {
-    max-height: 120px;
-    width: auto;
-    object-fit: contain;
-}
-
 
 /* --- TRUST SECTION RESPONSIVENESS --- */
-@media (max-width: 768px) {
-    .trust-header {
-        text-align: center;
-        margin-bottom: 4rem;
-    }
-
-    /* Stack the grid to a single column */
+@media (max-width: 992px) {
     .trust-grid {
-        grid-template-columns: 1fr;
-        gap: 4rem; /* Increase gap for vertical stacking */
-    }
-
-    .partners-block, .recognition-block {
-        text-align: center;
-        justify-self: center; /* Center the block in the column */
-        margin-top: 0; /* Reset the margin */
-    }
-
-    .logo-gallery, .award-gallery {
-        justify-content: center; /* Center the items within the gallery */
         gap: 2rem;
-        flex-wrap: wrap; /* Allow items to wrap on very small screens */
+        grid-template-columns: 1.5fr auto 1fr; /* Adjust ratios */
+    }
+    .trust-divider {
+        width: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .trust-section {
+        padding: 5rem 0;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr; /* Stack everything into a single column */
+        gap: 3rem;
+    }
+
+    .trust-heading h2 {
+        /* On mobile, we override the right-alignment for a centered look */
+        text-align: center;
+    }
+
+    .trust-divider {
+        display: none; /* Hide the vertical divider on mobile for simplicity */
+    }
+
+    /* We need titles for mobile since the divider is hidden */
+    .trust-logos::before,
+    .recognition-gallery::before {
+        content: 'Partners'; /* Default content */
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-align: center;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    .recognition-gallery::before {
+        content: 'Recognitions'; /* Specific content for the second gallery */
     }
 }
